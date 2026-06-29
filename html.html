@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Registration</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Restaurant Registration</h1>
+
+<form id="regForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<input type="date" id="dob" required>
+
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<select id="city" required>
+<option value="">Select City</option>
+<option>Bangalore</option>
+<option>Mysore</option>
+<option>Chennai</option>
+<option>Hyderabad</option>
+</select>
+
+<label>Gender</label>
+
+<div class="radio-group">
+<input type="radio" name="gender" value="Male" required> Male
+<input type="radio" name="gender" value="Female"> Female
+</div>
+
+<label>Favourite Food</label>
+
+<div class="check-group">
+<input type="checkbox" value="Pizza"> Pizza
+<input type="checkbox" value="Burger"> Burger
+<input type="checkbox" value="Biryani"> Biryani
+</div>
+
+<label>Upload Photo</label>
+
+<input type="file" id="photo">
+
+<button type="submit">Register</button>
+
+</form>
+
+<div id="card"></div>
+
+</div>
+
+<script>
+
+const form=document.getElementById("regForm");
+
+form.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const dob=document.getElementById("dob").value;
+const phone=document.getElementById("phone").value;
+const city=document.getElementById("city").value;
+
+const gender=document.querySelector('input[name="gender"]:checked').value;
+
+const foods=[];
+
+document.querySelectorAll('input[type="checkbox"]:checked').forEach(food=>foods.push(food.value));
+
+const photo=document.getElementById("photo").files[0];
+
+const data={
+name,
+email,
+password,
+dob,
+phone,
+city,
+gender,
+foods
+};
+
+localStorage.setItem("restaurantUser",JSON.stringify(data));
+
+document.getElementById("card").innerHTML=`
+
+<div class="user-card">
+
+<h2>Registration Details</h2>
+
+<p><strong>Name:</strong> ${name}</p>
+
+<p><strong>Email:</strong> ${email}</p>
+
+<p><strong>Password:</strong> ${password}</p>
+
+<p><strong>DOB:</strong> ${dob}</p>
+
+<p><strong>Phone:</strong> ${phone}</p>
+
+<p><strong>City:</strong> ${city}</p>
+
+<p><strong>Gender:</strong> ${gender}</p>
+
+<p><strong>Favourite Food:</strong> ${foods.join(", ")}</p>
+
+<p><strong>Photo:</strong> ${photo?photo.name:"No File Uploaded"}</p>
+
+</div>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>
